@@ -1,0 +1,100 @@
+" ============================================================================
+" Plugins
+" ============================================================================
+call plug#begin()
+
+Plug 'sirver/ultisnips'
+Plug 'lervag/vimtex'
+Plug 'catppuccin/vim', { 'as': 'catppuccin' }
+Plug 'itchyny/lightline.vim'
+Plug 'junegunn/goyo.vim'
+
+call plug#end()
+
+" ============================================================================
+" Appearance
+" ============================================================================
+set termguicolors
+colorscheme catppuccin_mocha
+let g:lightline = { 'colorscheme': 'catppuccin_mocha' }
+set laststatus=2
+set noshowmode
+
+augroup ConcealFix
+    autocmd!
+    autocmd ColorScheme * hi Conceal ctermbg=none guibg=none
+augroup END
+
+" ============================================================================
+" Core Options & QOL
+" ============================================================================
+set number relativenumber
+set cursorline
+set linebreak
+set wrap
+set scrolloff=5
+set ignorecase smartcase
+set incsearch hlsearch
+set undofile
+set updatetime=300
+set splitright splitbelow
+set hidden
+
+if !isdirectory(expand('~/.vim/undodir'))
+    call mkdir(expand('~/.vim/undodir'), 'p', 0700)
+endif
+set undodir=~/.vim/undodir
+
+set spelllang=en_us
+augroup ProseSettings
+    autocmd!
+    autocmd FileType tex,markdown,text setlocal spell wrap linebreak
+augroup END
+
+" ============================================================================
+" Plugin Settings
+" ============================================================================
+" UltiSnips
+let g:UltiSnipsExpandTrigger = '<tab>'
+let g:UltiSnipsJumpForwardTrigger = '<tab>'
+let g:UltiSnipsJumpBackwardTrigger = '<s-tab>'
+
+" VimTeX
+let g:tex_flavor = 'latex'
+let g:vimtex_view_method = 'zathura'
+let g:vimtex_quickfix_mode = 0
+let g:vimtex_quickfix_open_on_warning = 0
+let g:vimtex_compiler_method = 'latexmk'
+let g:vimtex_compiler_latexmk = {
+    \ 'aux_dir': 'build',
+    \ 'out_dir': 'build',
+    \ 'callback': 1,
+    \ 'continuous': 1,
+    \ 'executable': 'latexmk',
+    \ 'options': [
+    \   '-verbose',
+    \   '-file-line-error',
+    \   '-synctex=1',
+    \   '-interaction=nonstopmode',
+    \ ],
+    \ }
+
+" ============================================================================
+" Keymaps
+" ============================================================================
+let mapleader = ' '
+
+inoremap <C-l> <c-g>u<Esc>[s1z=`]a<c-g>u
+
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+nnoremap n nzzzv
+nnoremap N Nzzzv
+
+nnoremap <silent> <leader>h :nohlsearch<CR>
+
+set pastetoggle=<F2>
+
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>
+

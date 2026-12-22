@@ -1,0 +1,61 @@
+% --- Taal, fonts, layout ---
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[dutch]{babel}
+\usepackage{microtype}
+\usepackage[margin=35mm]{geometry}
+\usepackage{parskip}            
+
+% --- Wiskunde ---
+\usepackage{mathtools}          
+\usepackage{amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+
+% --- Verwijzingen (volgorde: hyperref, dan cleveref, dan stellingen) ---
+\usepackage[hidelinks]{hyperref}
+\usepackage[dutch,nameinlink]{cleveref}
+
+\definecolor{amber}{rgb}{1.0, 0.49, 0.0}
+
+% --- Stellingomgevingen ---
+\newcommand{\nlen}[2]{\iflanguage{dutch}{#1}{#2}}
+
+\theoremstyle{definition}       % rechtopstaande tekst
+\newtheorem{definition}{\nlen{Definitie}{Definition}}[section]
+\newtheorem{example}[definition]{\nlen{Voorbeeld}{Example}}
+\theoremstyle{plain}            % cursieve tekst
+\newtheorem{theorem}[definition]{\nlen{Stelling}{Theorem}}
+\newtheorem{proposition}[definition]{\nlen{Propositie}{Proposition}}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{\nlen{Gevolg}{Corollary}}
+\theoremstyle{remark}
+\newtheorem*{remark}{\nlen{Opmerking}{Remark}}
+
+\crefname{definition}{\nlen{definitie}{definition}}{\nlen{definities}{definitions}}
+\crefname{example}{\nlen{voorbeeld}{example}}{\nlen{voorbeelden}{examples}}
+\crefname{theorem}{\nlen{stelling}{theorem}}{\nlen{stellingen}{theorems}}
+\crefname{proposition}{\nlen{propositie}{proposition}}{\nlen{proposities}{propositions}}
+\crefname{lemma}{lemma}{\nlen{lemma's}{lemmas}}
+\crefname{corollary}{\nlen{gevolg}{corollary}}{\nlen{gevolgen}{corollaries}}
+
+% --- Eén gedeelde boxstijl: \mathbox{omgeving}{kleur} ---
+\tcbset{mathstyle/.style={
+  enhanced, breakable, sharp corners, frame hidden, boxrule=0pt,
+  colback=#1!5!white, borderline west={4pt}{0pt}{#1},
+  left=4mm, right=4mm, top=2mm, bottom=2mm,
+  before skip=12pt, after skip=12pt,
+}}
+\newcommand{\mathbox}[2]{\tcolorboxenvironment{#1}{mathstyle=#2}}
+\mathbox{definition}{blue!60!black}
+\mathbox{theorem}{amber!70!black}
+\mathbox{proposition}{teal!70!black}
+\mathbox{lemma}{green!50!black}
+\mathbox{corollary}{violet!70!black}
+
+% --- Macro's ---
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+

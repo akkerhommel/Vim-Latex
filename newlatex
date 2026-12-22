@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Path to your global preamble
+PREAMBLE="$HOME/latex/preamble.tex"
+
+# Ask for project name
+read -rp "Project name: " project
+
+# Check for empty project name
+if [[ -z "$project" ]]; then
+    echo "Error: Project name cannot be empty."
+    exit 1
+fi
+
+# Check if project already exists
+if [[ -e "$project" ]]; then
+    echo "Error: Project '$project' already exists."
+    exit 1
+fi
+
+# Check if preamble exists
+if [[ ! -f "$PREAMBLE" ]]; then
+    echo "Error: Preamble not found at '$PREAMBLE'"
+    exit 1
+fi
+
+# Create project structure
+mkdir -p "$project/build"
+
+# Create main document
+touch "$project/$project.tex"
+
+# Copy preamble into project
+cp "$PREAMBLE" "$project/preamble.tex"
+
+echo "LaTeX project '$project' created successfully!"

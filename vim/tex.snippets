@@ -1,0 +1,687 @@
+# ====================================================
+# GLOBAL (defines the math() environment)
+# ====================================================
+
+global !p
+def math():
+	return vim.eval('vimtex#syntax#in_mathzone()') == '1'
+endglobal
+
+# ====================================================
+# DOCUMENT INITIALIZATION & STRUCTURE
+# ====================================================
+
+snippet init "Initialize LaTeX document" b
+%! TEX root = `!p snip.rv = vim.eval("expand('%:t')")`
+\documentclass[12pt]{article}
+
+% Load your preamble
+\input{preamble.tex}
+
+% FONTSIZE
+\usepackage{scrextend}
+\changefontsizes{13pt}
+
+% BEGIN OF THE DOCUMENT
+\author{Akkerhommel}
+\title{$1}
+
+\begin{document}
+\maketitle
+\section{$2}
+
+$0
+
+\end{document}
+endsnippet
+
+snippet sec "section" bA
+\section{$1}
+$0
+endsnippet
+
+snippet sub "subsection*" bA
+\subsection*{$1}
+$0
+endsnippet
+
+snippet suub "subsubsection*" bA
+\subsubsection*{$1}
+$0
+endsnippet
+
+# ====================================================
+# TEXT FORMATTING & SPACING
+# ====================================================
+
+snippet ,bf "bold text" iA
+\textbf{$1}$0
+endsnippet
+
+snippet ,it "italic text" iA
+\textit{$1}$0
+endsnippet
+
+context "math()"
+snippet tt "monospace text in math" iA
+\texttt{$1}$0
+endsnippet
+
+snippet tab "tab" bA
+\hspace*{2em}	$0
+endsnippet
+
+snippet nl "newline" bA
+\newline
+endsnippet
+
+snippet bs "bigskip" bA
+\bigskip
+$0
+endsnippet
+
+snippet ss "smallskip" bA
+\smallskip
+$0
+endsnippet
+
+# ====================================================
+# ENVIRONMENTS & MATH MODES
+# ====================================================
+
+snippet "(^|[^a-zA-Z])mm" "inline math" rA
+`!p snip.rv = match.group(1)`\$${1:${VISUAL:}}\$$0
+endsnippet
+
+snippet eq "display math" bA
+\[
+$1
+\]
+$0
+endsnippet
+
+snippet lem "lemma" bA
+\begin{lemma}
+$1
+\end{lemma}
+$0
+endsnippet
+
+snippet th "theorem" bA
+\begin{theorem}[$1]
+$2
+\end{theorem}
+$0
+endsnippet
+
+snippet def "definition" bA
+\begin{definition}
+$1
+\end{definition}
+$0
+endsnippet
+
+snippet prop "proposition" bA
+\begin{proposition}
+$1
+\end{proposition}
+$0
+endsnippet
+
+snippet gevolg "corollary" bA
+\begin{corollary}
+$1
+\end{corollary}
+$0
+endsnippet
+
+# ====================================================
+# GREEK LETTERS & SPECIAL SYMBOLS
+# ====================================================
+
+context "math()"
+snippet ;a "alpha" iA
+\alpha
+endsnippet
+
+context "math()"
+snippet ;b "beta" iA
+\beta
+endsnippet
+
+context "math()"
+snippet ;c "chi" iA
+\chi
+endsnippet
+
+context "math()"
+snippet ;d "delta" iA
+\delta
+endsnippet
+
+context "math()"
+snippet ;D "Delta" iA
+\Delta
+endsnippet
+
+context "math()"
+snippet ;e "epsilon" iA
+\epsilon
+endsnippet
+
+context "math()"
+snippet ;g "gamma" iA
+\gamma
+endsnippet
+
+context "math()"
+snippet ;G "Gamma" iA
+\Gamma
+endsnippet
+
+context "math()"
+snippet ;k "kappa" iA
+\kappa
+endsnippet
+
+context "math()"
+snippet ;l "lambda" iA
+\lambda
+endsnippet
+
+context "math()"
+snippet ;L "Lambda" iA
+\Lambda
+endsnippet
+
+context "math()"
+snippet ;m "mu" iA
+\mu
+endsnippet
+
+context "math()"
+snippet ;n "nu" iA
+\nu
+endsnippet
+
+context "math()"
+snippet ;o "omega" iA
+\omega
+endsnippet
+
+context "math()"
+snippet ;O "Omega" iA
+\Omega
+endsnippet
+
+context "math()"
+snippet ;p "phi" iA
+\phi
+endsnippet
+
+context "math()"
+snippet ;P "Phi" iA
+\Phi
+endsnippet
+
+context "math()"
+snippet ;r "rho" iA
+\rho
+endsnippet
+
+context "math()"
+snippet ;s "sigma" iA
+\sigma
+endsnippet
+
+context "math()"
+snippet ;S "Sigma" iA
+\Sigma
+endsnippet
+
+context "math()"
+snippet ;t "tau" iA
+\tau
+endsnippet
+
+context "math()"
+snippet ;th "theta" iA
+\theta
+endsnippet
+
+context "math()"
+snippet ;Th "Theta" iA
+\Theta
+endsnippet
+
+context "math()"
+snippet ;x "xi" iA
+\xi
+endsnippet
+
+context "math()"
+snippet ;X "Xi" iA
+\Xi
+endsnippet
+
+context "math()"
+snippet ;z "zeta" iA
+\zeta
+endsnippet
+
+context "math()"
+snippet ;0 "infinity" iA
+\infty
+endsnippet
+
+# ====================================================
+# ARROWS, LOGIC & RELATIONS
+# ====================================================
+
+context "math()"
+snippet ,up "uparrow" iA
+\uparrow
+endsnippet
+
+context "math()"
+snippet ,down "downarrow" iA
+\downarrow
+endsnippet
+
+context "math()"
+snippet ,to "to" iA
+\to
+endsnippet
+
+context "math()"
+snippet ,To "Rightarrow" iA
+\Rightarrow
+endsnippet
+
+context "math()"
+snippet ,from "leftarrow" iA
+\leftarrow
+endsnippet
+
+context "math()"
+snippet ,From "Leftarrow" iA
+\Leftarrow
+endsnippet
+
+context "math()"
+snippet ,iff "iff" iA
+\iff
+endsnippet
+
+context "math()"
+snippet ,map "mapsto" iA
+\mapsto
+endsnippet
+
+context "math()"
+snippet ,fa "forall" iA
+\forall
+endsnippet
+
+context "math()"
+snippet ,ex "exists" iA
+\exists
+endsnippet
+
+context "math()"
+snippet =! "not equal" iA
+\neq
+endsnippet
+
+context "math()"
+snippet =< "less than or equal" iA
+\leq
+endsnippet
+
+context "math()"
+snippet => "greater than or equal" iA
+\geq
+endsnippet
+
+context "math()"
+snippet ,eq "equiv" iA
+\equiv
+endsnippet
+
+context "math()"
+snippet ,iso "isomorphic" iA
+\cong
+endsnippet
+
+context "math()"
+snippet ,dot "cdot" iA
+\cdot
+endsnippet
+
+context "math()"
+snippet ,x "times" iA
+\times
+endsnippet
+
+context "math()"
+snippet ,na "composition circle" iA
+\circ
+endsnippet
+
+context "math()"
+snippet ,mod "modulo" iA
+\bmod{$1}$0
+endsnippet
+
+# ====================================================
+# SETS & NUMBER SYSTEMS
+# ====================================================
+
+context "math()"
+snippet ,sb "subset" iA
+\subset
+endsnippet
+
+context "math()"
+snippet ,in "in" iA
+\in
+endsnippet
+
+context "math()"
+snippet ,nin "notin" iA
+\notin
+endsnippet
+
+context "math()"
+snippet ,emp "empty set" iA
+\emptyset
+endsnippet
+
+context "math()"
+snippet ,cal "mathcal" iA
+\mathcal{$1}$0
+endsnippet
+
+context "math()"
+snippet ,bb "mathbb" iA
+\mathbb{$1}$0
+endsnippet
+
+context "math()"
+snippet ,rr "reals" iA
+\mathbb{R}
+endsnippet
+
+context "math()"
+snippet ,cc "complex numbers" iA
+\mathbb{C}
+endsnippet
+
+context "math()"
+snippet ,zz "integers" iA
+\mathbb{Z}
+endsnippet
+
+context "math()"
+snippet ,nn "natural numbers" iA
+\mathbb{N}
+endsnippet
+
+context "math()"
+snippet ,qq "rational numbers" iA
+\mathbb{Q}
+endsnippet
+
+# ====================================================
+# DELIMITERS & BRACKETS
+# ====================================================
+
+context "math()"
+snippet set "set braces" iA
+\\{ $1 \\}$0
+endsnippet
+
+context "math()"
+snippet (( "angle brackets" iA
+\langle $1 \rangle$0
+endsnippet
+
+# Note: second backslash is required because of UltiSnips escaping
+context "math()"
+snippet ,{ "left/right braces" iA
+\left\\{ $1 \right\\}$0
+endsnippet
+
+context "math()"
+snippet ,[ "left/right brackets" iA
+\left[ $1 \right]$0
+endsnippet
+
+context "math()"
+snippet ,( "left/right parentheses" iA
+\left( $1 \right)$0
+endsnippet
+
+context "math()"
+snippet | "mid" iA
+\mid
+endsnippet
+
+context "math()"
+snippet abs "absolute value" iA
+\abs{$1}$0
+endsnippet
+
+context "math()"
+snippet norm "norm" iA
+\norm{$1}$0
+endsnippet
+
+# ====================================================
+# OPERATORS, CALCULUS & FUNCTIONS
+# ====================================================
+
+context "math()"
+snippet "(^|[^a-zA-Z])ff" "fraction" rA
+`!p snip.rv = match.group(1)`\frac{${1:${VISUAL:}}}{$2}$0
+endsnippet
+
+context "math()"
+snippet sqrt "square root" iA
+\sqrt{$1}$0
+endsnippet
+
+context "math()"
+snippet "([^a-zA-Z])ee" "exponential superscript" rA
+`!p snip.rv = match.group(1)`e^{${1:${VISUAL:}}}$0
+endsnippet
+
+context "math()"
+snippet sum "sum" wA
+\sum_{n=${1:1}}^{${2:\infty}} ${3:a_n z^n}
+endsnippet
+
+context "math()"
+snippet prod "product" wA
+\prod_{${1:n=${2:1}}}^{${3:\infty}} ${4:${VISUAL}} $0
+endsnippet
+
+priority 300
+context "math()"
+snippet int "integral" wA
+\int_{${1:-\infty}}^{${2:\infty}} ${3:${VISUAL}} $0
+endsnippet
+
+context "math()"
+snippet lim "limit" wA
+\lim_{${1:n} \to ${2:\infty}}
+endsnippet
+
+context "math()"
+snippet limsup "limsup" wA
+\limsup_{${1:n} \to ${2:\infty}}
+endsnippet
+
+context "math()"
+snippet sup "supremum" wA
+\sup{$1}$0
+endsnippet
+
+context "math()"
+snippet bsup "bracket supremum" wA
+\supbr{$1}$0
+endsnippet
+
+context "math()"
+snippet inf "infimum" wA
+\inf{$1}$0
+endsnippet
+
+context "math()"
+snippet max "max" wA
+\max
+endsnippet
+
+context "math()"
+snippet min "min" wA
+\min
+endsnippet
+
+context "math()"
+snippet nab "nabla" iA
+\nabla
+endsnippet
+
+context "math()"
+snippet par "partial" iA
+\partial
+endsnippet
+
+priority 100
+context "math()"
+snippet '(?<!\\)(sin|cos|arccot|cot|csc|ln|log|exp|star|perp)' "standard functions" rwA
+\\`!p snip.rv = match.group(1)`
+endsnippet
+
+# ====================================================
+# SUBSCRIPTS, SUPERSCRIPTS & ACCENTS
+# ====================================================
+
+context "math()"
+snippet __ "subscript" iA
+_{$1}$0
+endsnippet
+
+context "math()"
+snippet '([A-Za-z])(\d)' "auto subscript" wrA
+`!p snip.rv = match.group(1)`_`!p snip.rv = match.group(2)`
+endsnippet
+
+context "math()"
+snippet '([A-Za-z])_(\d\d)' "auto subscript 2 digits" wrA
+`!p snip.rv = match.group(1)`_{`!p snip.rv = match.group(2)`}
+endsnippet
+
+context "math()"
+snippet xnn "x_n" iA
+x_{n}
+endsnippet
+
+context "math()"
+snippet ynn "y_n" iA
+y_{n}
+endsnippet
+
+context "math()"
+snippet xii "x_i" iA
+x_{i}
+endsnippet
+
+context "math()"
+snippet yii "y_i" iA
+y_{i}
+endsnippet
+
+context "math()"
+snippet xjj "x_j" iA
+x_{j}
+endsnippet
+
+context "math()"
+snippet yjj "y_j" iA
+y_{j}
+endsnippet
+
+context "math()"
+snippet xp1 "x_{n+1}" iA
+x_{n+1}
+endsnippet
+
+context "math()"
+snippet xmm "x_m" iA
+x_{m}
+endsnippet
+
+context "math()"
+snippet ,sr "squared" iA
+^2
+endsnippet
+
+context "math()"
+snippet ,cu "cubed" iA
+^3
+endsnippet
+
+context "math()"
+snippet ,compl "complement" iA
+^{c}
+endsnippet
+
+context "math()"
+snippet ,su "superscript" iA
+^{$1}$0
+endsnippet
+
+context "math()"
+snippet "(?<!\\)(\\[a-zA-Z]+|[a-zA-Z])bar" "bar" riA
+\bar{`!p snip.rv = match.group(1)`}
+endsnippet
+
+context "math()"
+snippet "(?<!\\)(\\[a-zA-Z]+|[a-zA-Z])hat" "hat" riA
+\hat{`!p snip.rv = match.group(1)`}
+endsnippet
+
+context "math()"
+snippet "(\\?\w+)(,\;|\;,)" "vector postfix" riA
+\vec{`!p snip.rv = match.group(1)`}
+endsnippet
+
+# ====================================================
+# LINEAR ALGEBRA, ALGEBRA & NUMBER THEORY
+# ====================================================
+
+context "math()"
+snippet ,dim "dimension" iA
+\dim($1)$0
+endsnippet
+
+context "math()"
+snippet kgv "least common multiple (kgv)" iA
+\mathrm{kgv}($1)$0
+endsnippet
+
+context "math()"
+snippet ggd "greatest common divisor (ggd)" iA
+\mathrm{ggd}($1)$0
+endsnippet
+
+context "math()"
+snippet orde "order (orde)" iA
+\mathrm{orde}($1)$0
+endsnippet
+
+context "math()"
+snippet ,nrml "normal subgroup" iA
+\vartriangleleft
+endsnippet
